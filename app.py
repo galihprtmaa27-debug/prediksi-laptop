@@ -18,6 +18,16 @@ if st.button('Prediksi'):
     hasil = model.predict(X)[0]
     st.success(f"Hasil: {hasil}")
 
+        gpu = row['GPU']
+    if any(x in gpu for x in ['RTX 4070', 'RTX 4080', 'RTX 4090', 'RTX 5080']):
+        st.write('🎮 **Sangat cocok buat gaming**, termasuk game berat.')
+    elif any(x in gpu for x in ['RTX 3050', 'RTX 4050', 'RTX 4060']):
+        st.write('🎮 **Cocok buat gaming**, setting grafis menengah sampai tinggi.')
+    elif 'Core GPU' in gpu:
+        st.write('🎮 **Bisa buat sebagian game**, tapi pilihan game di Mac lebih terbatas.')
+    else:
+        st.write('🎮 **Kurang cocok buat gaming berat**, cukup untuk game ringan.')
+
     arti = {
         'Tier 1': 'Kelas tertinggi: gaming berat, render 3D, dan AI.',
         'Tier 2': 'Kelas atas: editing video, desain, dan kerja berat.',
